@@ -15,7 +15,19 @@
 use std::thread;
 
 pub fn sum(v: Vec<i32>) -> i32 {
-    todo!()
+    let mid = v.len() / 2;
+    let mut left = v;
+    let right = left.split_off(mid);
+
+    let handle_left = thread::spawn(move || {
+        left.into_iter().sum::<i32>()
+    });
+
+    let handle_right = thread::spawn(move || {
+        right.into_iter().sum::<i32>()
+    });
+
+    handle_left.join().unwrap() + handle_right.join().unwrap()
 }
 
 #[cfg(test)]
